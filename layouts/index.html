@@ -1,0 +1,5 @@
+{{ define "main" }}
+<section class="intro"><div class="eyebrow">RASU / TECHNICAL BLOG</div><h1>Build. Automate.<br>Understand.</h1><p>Practical notes on private cloud, VMware Cloud Foundation, Kubernetes, infrastructure automation and applied AI.</p><a class="primary-link" href="{{ "about/" | relURL }}">About me →</a></section>
+<section class="listing" aria-labelledby="latest"><div class="section-head"><h2 id="latest">Latest articles</h2><a href="{{ "posts/" | relURL }}">All articles →</a></div>
+{{ range first 8 (where .Site.RegularPages "Section" "posts") }}{{ partial "article-card.html" . }}{{ else }}<p>No articles published yet.</p>{{ end }}</section>
+{{ end }}

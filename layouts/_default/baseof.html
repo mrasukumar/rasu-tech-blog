@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{ .Description | default .Site.Params.description }}">
+<title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
+<link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+{{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ $.Site.Title }}">{{ end }}
+<script src="{{ "js/theme.js" | relURL }}"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="nav-wrap"><a class="brand" href="{{ "/" | relURL }}"><span class="brand-mark">r<span>.</span></span> Platform Notes</a>
+<nav aria-label="Main navigation"><a href="{{ "posts/" | relURL }}">Articles</a><a href="{{ "topics/" | relURL }}">Topics</a><a href="{{ "about/" | relURL }}">About</a><button id="theme-toggle" aria-label="Toggle dark mode" type="button">◐</button></nav></div></header>
+<main id="main" class="container">{{ block "main" . }}{{ end }}</main>
+<footer class="footer"><div>© {{ now.Year }} Rasu <span>·</span> Personal technical notes</div><a href="{{ "index.xml" | relURL }}">RSS</a></footer>
+</body></html>

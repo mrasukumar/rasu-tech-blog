@@ -1,0 +1,6 @@
+{{ define "main" }}
+<article class="post"><header class="post-head">{{ if eq .Section "posts" }}<a class="back" href="{{ "posts/" | relURL }}">← Articles</a>{{ end }}<h1>{{ .Title }}</h1>{{ with .Description }}<p class="dek">{{ . }}</p>{{ end }}{{ if eq .Section "posts" }}<div class="meta">{{ .Date.Format "02 January 2006" }} · {{ .ReadingTime }} min read · {{ .Site.Params.author }}</div>{{ end }}</header>
+{{ if and (eq .Section "posts") (in .TableOfContents "<li>") }}<details class="toc" open><summary>On this page</summary>{{ .TableOfContents }}</details>{{ end }}
+<div class="prose">{{ .Content }}</div>
+{{ if eq .Section "posts" }}<div class="tags end-tags">{{ range .GetTerms "topics" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div><aside class="author"><div class="avatar">R</div><div><strong>Rasu</strong><p>Personal notes on platform engineering and technology.</p><a href="{{ "about/" | relURL }}">About the author →</a></div></aside>{{ end }}</article>
+{{ end }}

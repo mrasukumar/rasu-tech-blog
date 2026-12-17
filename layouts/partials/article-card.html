@@ -1,0 +1,1 @@
+<article class="article-card"><div class="meta">{{ .Date.Format "02 Jan 2006" }} · {{ .ReadingTime }} min read</div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description | default .Summary | plainify }}</p><div class="tags">{{ range .GetTerms "topics" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div></article>

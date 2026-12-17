@@ -1,0 +1,3 @@
+{{ define "main" }}<section class="page-heading"><h1>{{ .Title }}</h1>{{ .Content }}</section>
+{{ if eq .Kind "taxonomy" }}<div class="topic-grid">{{ range .Pages.ByTitle }}<a class="topic" href="{{ .RelPermalink }}">{{ .Title }} <span>{{ len .Pages }}</span></a>{{ end }}</div>{{ else }}{{ range .Pages }}{{ partial "article-card.html" . }}{{ else }}<p>No articles yet.</p>{{ end }}{{ end }}
+{{ end }}
